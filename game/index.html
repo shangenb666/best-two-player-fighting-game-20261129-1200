@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — a two-player fighting game</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #171226;
+  }
+  #wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 1280 / 900));
+    height: min(100vh, calc(100vw * 900 / 1280));
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="900" aria-label="Ember Clash: a two-player fighting game with five fighters, three arenas and a five-rung AI ladder"></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
+<!--
+  Ember Clash — page shell notes.
+  The canvas is fixed at the game's logical size, 1280x900, and CSS scales
+  it to the window while keeping the aspect ratio, so a screenshot at
+  1280x900 is exactly one canvas pixel per screen pixel. The #status line
+  is clipped to one pixel and only exists for screen readers: every frame
+  main.js writes the fighters' health and the round number into it.
+-->
