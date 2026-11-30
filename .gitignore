@@ -1,0 +1,7 @@
+node_modules/
+out/
+out1/
+out2/
+.DS_Store
+*.log
+best-two-player-fighting-game-20261129-1200-kit/
